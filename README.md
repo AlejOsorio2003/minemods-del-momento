@@ -66,7 +66,8 @@ Compilar (necesita JDK 25): `cd extras-mod && ./gradlew build` y copiar `build/l
 ```
 pack/              packwiz pack (pack.toml, index.toml, mods/)
 prism-instance/    plantilla de la instancia de Prism (origen del zip)
-tools/build.py     regenera el índice, los hashes y el zip
+tools/build.py     regenera el índice, los hashes y el zip (reproducible: mismo contenido, mismos bytes)
+tools/test_build.py  tests de build.py (python tools/test_build.py)
 extras-mod/        código fuente de MineMods Extras (Fabric Loom)
 licenses/          licencias de los componentes redistribuidos
 ```

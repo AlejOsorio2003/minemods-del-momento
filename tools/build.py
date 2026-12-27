@@ -68,11 +68,23 @@ fabric = "{FABRIC}"
     (PACK / "pack.toml").write_text(text, encoding="utf-8", newline="\n")
 
 
-def build_zip() -> None:
-    with zipfile.ZipFile(ZIP_OUT, "w", zipfile.ZIP_DEFLATED) as z:
-        for f in sorted(INSTANCE.rglob("*")):
-            if f.is_file():
-                z.write(f, f.relative_to(INSTANCE).as_posix())
+# Fecha fija para todas las entradas: el zip solo cambia si cambia su contenido.
+# Asi cada actualizacion del pack no genera un archivo "nuevo" para los antivirus.
+ZIP_DATE = (2026, 1, 1, 0, 0, 0)
+ZIP_PERMISSIONS = 0o100644 << 16  # archivo normal, rw-r--r--
+
+
+def build_zip(instance: pathlib.Path = INSTANCE, out: pathlib.Path = ZIP_OUT) -> None:
+    """Zip reproducible: mismo contenido -> mismos bytes (fecha, permisos y orden fijos)."""
+    files = sorted((f for f in instance.rglob("*") if f.is_file()),
+                   key=lambda f: f.relative_to(instance).as_posix())
+    with zipfile.ZipFile(out, "w") as z:
+        for f in files:
+            info = zipfile.ZipInfo(f.relative_to(instance).as_posix(), date_time=ZIP_DATE)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.create_system = 3  # Unix, para que los permisos se lean igual en todos lados
+            info.external_attr = ZIP_PERMISSIONS
+            z.writestr(info, f.read_bytes(), compresslevel=9)
 
 
 if __name__ == "__main__":
