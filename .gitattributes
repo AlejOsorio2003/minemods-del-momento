@@ -1,0 +1,5 @@
+# packwiz verifica hashes: nunca convertir finales de linea en el pack
+pack/** -text
+prism-instance/** -text
+*.jar binary
+*.zip binary

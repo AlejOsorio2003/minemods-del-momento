@@ -1,0 +1,19 @@
+hash-format = "sha256"
+
+[[files]]
+file = "mods/essential.pw.toml"
+hash = "596f0026d8eb11103a8628397165c76f954205db5d51f65f4358e5e1ee1427a4"
+metafile = true
+
+[[files]]
+file = "mods/fabric-api.pw.toml"
+hash = "f996947547f69eeda36f88b4d670cade34651c875e1b1ca39ea92a5fddad487c"
+metafile = true
+
+[[files]]
+file = "mods/soundmimic-1.0.3-26.4.1-fabric.jar"
+hash = "607dc8f1ec06dd3d14ddee12518f65e0e4a71bd6089b7affc95d1fe71313d2aa"
+
+[[files]]
+file = "mods/void-draw-1.6.0-26.4.1.jar"
+hash = "f13ed0b361ab7d288c1421236c8b8193f2aef2e25fca1489ac76eb9df7b45cdf"
