@@ -26,9 +26,16 @@ public final class MineModsExtras implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		PayloadTypeRegistry.serverboundPlay().register(BusyPayload.TYPE, BusyPayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(MatchRulesPayload.TYPE, MatchRulesPayload.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(BusyPayload.TYPE,
 				(payload, ctx) -> ctx.server().execute(() -> BUSY.set(ctx.player().getUUID(), payload.busy())));
-		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> BUSY.remove(handler.player.getUUID()));
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+			BUSY.remove(handler.player.getUUID());
+			// Quien hospeda impone su requireMatch y passThreshold a todos los que se conectan
+			if (ServerPlayNetworking.canSend(handler.player, MatchRulesPayload.TYPE)) {
+				ServerPlayNetworking.send(handler.player, new MatchRulesPayload(MatchSettings.of(config())));
+			}
+		});
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> BUSY.remove(handler.player.getUUID()));
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
 			if (!(entity instanceof ServerPlayer player) || !config().invulnerableWhileBusy()) {
@@ -69,6 +76,7 @@ public final class MineModsExtras implements ModInitializer {
 						MineMods Extras
 						passThreshold: % de parecido necesario para aprobar una grabacion (Sound Mimic trae 50)
 						requireMatch=false: acepta cualquier grabacion que se oiga
+						passThreshold y requireMatch los impone quien hospeda la partida a todos los jugadores
 						invulnerableWhileBusy: sin dano mientras grabas o pintas
 						recordDiscs: permite grabar los discos de musica""");
 			}

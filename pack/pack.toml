@@ -1,12 +1,12 @@
 name = "MineMods del momento"
 author = "AlejOsorio2003"
-version = "1.1.0"
+version = "1.2.0"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "7ac7613efb68ed2f91ddcb076b008ee3c01c87103106645dec5f4b7b11505ff2"
+hash = "283761dd33647703be84f862c06471655f4087ba631e01728321b2361fc5a930"
 
 [versions]
 minecraft = "26.4.1"

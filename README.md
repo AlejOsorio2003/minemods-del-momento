@@ -11,7 +11,7 @@ Los mods se sincronizan solos desde este repo cada vez que abres el juego (con [
 | Essential | 1.5.3 | Modrinth (solo cliente) |
 | Sound Mimic | 1.0.3 (porteado a 26.4.1) | este repo (`pack/mods/`) |
 | Void Draw | 1.6.0+26.4.1 | este repo (`pack/mods/`) |
-| MineMods Extras | 1.0.0 | este repo (código en `extras-mod/`) |
+| MineMods Extras | 1.1.0 | este repo (código en `extras-mod/`) |
 
 ## Instalación en Prism Launcher
 
@@ -40,7 +40,15 @@ invulnerableWhileBusy=true  # sin daño mientras grabas o pintas
 recordDiscs=true            # permitir grabar discos
 ```
 
-Los valores de parecido de este archivo reemplazan a `passThreshold` y `requireMatch` de `soundmimic.properties`. La inmortalidad depende del archivo de quien hospeda la partida. Para volver a ignorar un sonido concreto, añádelo a `ignoredSounds` en `config/soundmimic.properties` (por ejemplo `ignoredSounds=weather.*`).
+**Quién manda en cada opción:**
+
+| Opción | La decide |
+|--------|-----------|
+| `requireMatch`, `passThreshold` | **Quien hospeda la partida.** El servidor se las impone a todos al conectarse; al salir, cada uno vuelve a las suyas (en un solo jugador mandas tú). |
+| `invulnerableWhileBusy` | Quien hospeda la partida. |
+| `recordDiscs` | Cada jugador en su PC. |
+
+Estos valores de parecido reemplazan a `passThreshold` y `requireMatch` de `soundmimic.properties`. Para volver a ignorar un sonido concreto, añádelo a `ignoredSounds` en `config/soundmimic.properties` (por ejemplo `ignoredSounds=weather.*`).
 
 Compilar (necesita JDK 25): `cd extras-mod && ./gradlew build` y copiar `build/libs/minemods-extras-*.jar` a `pack/mods/`.
 
