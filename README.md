@@ -18,6 +18,7 @@ Los mods se sincronizan solos desde este repo cada vez que abres el juego (con [
 1. Descarga [`MineMods-del-momento-prism.zip`](https://github.com/AlejOsorio2003/minemods-del-momento/raw/main/MineMods-del-momento-prism.zip).
 2. En Prism: **Add Instance → Import** y elige el zip, o pega directamente esta URL:
    `https://github.com/AlejOsorio2003/minemods-del-momento/raw/main/MineMods-del-momento-prism.zip`
+   > ⚠️ Usa exactamente esa URL, con `/raw/`. Si copias la dirección del navegador al abrir el archivo en GitHub (`/blob/`), Prism recibe una página web en lugar del zip y muestra *"No se pudo abrir el archivo zip del modpack proporcionado"*.
 3. Abre la instancia. Antes de arrancar Minecraft aparece la ventana de packwiz, que descarga o actualiza los mods.
 
 Requisitos: Prism Launcher 9 o posterior y **Java 25**. Prism puede descargarlo solo: *Settings → Java → Auto-detect / Download*.
