@@ -3,8 +3,11 @@
 	"package": "io.github.alejosorio2003.minemodsextras.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"ChallengeScreenMixin",
 		"ClientConfigMixin",
-		"SoundReplacerMixin"
+		"MicRecorderMixin",
+		"SoundReplacerMixin",
+		"TargetSoundsMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

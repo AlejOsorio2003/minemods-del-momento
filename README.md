@@ -11,7 +11,7 @@ Los mods se sincronizan solos desde este repo cada vez que abres el juego (con [
 | Essential | 1.5.3 | Modrinth (solo cliente) |
 | Sound Mimic | 1.0.3 (porteado a 26.4.1) | este repo (`pack/mods/`) |
 | Void Draw | 1.6.0+26.4.1 | este repo (`pack/mods/`) |
-| MineMods Extras | 1.1.0 | este repo (código en `extras-mod/`) |
+| MineMods Extras | 1.2.0 | este repo (código en `extras-mod/`) |
 
 ## Instalación en Prism Launcher
 
@@ -28,7 +28,7 @@ Mod propio del pack que ajusta Sound Mimic y Void Draw:
 
 - **Inmortalidad mientras grabas o pintas.** Con la pantalla de grabación (Sound Mimic) o la de pintar (Void Draw) abierta no recibes daño. `/kill` y caer al vacío siguen funcionando.
 - **Lluvia y explosiones se pueden grabar.** Sound Mimic las ignoraba por "spam" (`weather.*`, `entity.generic.explode`).
-- **Discos de música se pueden grabar.** La grabación dura como máximo 6 s y se compara con los primeros ~10 s del disco; tu grabación sustituye a la canción entera.
+- **Discos de música se pueden grabar, hasta 30 s.** El resto de sonidos sigue con los 6 s de Sound Mimic. El disco de referencia se carga 30 s para escucharlo y comparar, y tu grabación sustituye a la canción entera. Las grabaciones largas (~1,3 MB) viajan divididas en varios paquetes (Fabric API).
 - **Menos exigencia de parecido.** Por defecto basta un 25 % de parecido (Sound Mimic trae 50 %).
 
 Se configura en `config/minemods-extras.properties`, que se crea al abrir el juego:
