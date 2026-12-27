@@ -53,6 +53,10 @@ Estos valores de parecido reemplazan a `passThreshold` y `requireMatch` de `soun
 
 Compilar (necesita JDK 25): `cd extras-mod && ./gradlew build` y copiar `build/libs/minemods-extras-*.jar` a `pack/mods/`.
 
+## Si aparece "Server returned HTTP response code: 403"
+
+La API de GitHub limita a 60 consultas por hora sin sesión. Las instancias importadas desde el 27-12-2026 ya no la usan: la versión de packwiz-installer sale de `bootstrap/packwiz-installer-release.json`. Si importaste antes, vuelve a importar la instancia, o en *Edit → Settings → Custom commands* añade `--bootstrap-update-url https://raw.githubusercontent.com/AlejOsorio2003/minemods-del-momento/main/bootstrap/packwiz-installer-release.json` después de `packwiz-installer-bootstrap.jar`.
+
 ## Actualizar el pack (para quien mantiene el repo)
 
 1. Agrega, quita o reemplaza archivos en `pack/mods/`:
@@ -66,6 +70,7 @@ Compilar (necesita JDK 25): `cd extras-mod && ./gradlew build` y copiar `build/l
 ```
 pack/              packwiz pack (pack.toml, index.toml, mods/)
 prism-instance/    plantilla de la instancia de Prism (origen del zip)
+bootstrap/         versión fija de packwiz-installer (evita el límite de la API de GitHub)
 tools/build.py     regenera el índice, los hashes y el zip (reproducible: mismo contenido, mismos bytes)
 tools/test_build.py  tests de build.py (python tools/test_build.py)
 extras-mod/        código fuente de MineMods Extras (Fabric Loom)
