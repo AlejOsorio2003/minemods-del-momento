@@ -3,3 +3,5 @@ pack/** -text
 prism-instance/** -text
 *.jar binary
 *.zip binary
+extras-mod/gradlew text eol=lf
+*.bat text eol=crlf

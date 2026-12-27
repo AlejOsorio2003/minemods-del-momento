@@ -11,6 +11,10 @@ hash = "f996947547f69eeda36f88b4d670cade34651c875e1b1ca39ea92a5fddad487c"
 metafile = true
 
 [[files]]
+file = "mods/minemods-extras-1.0.0.jar"
+hash = "249a1dc165049c461361fb9b53f6cc9267df7c3d2673d95db69b287d3d605687"
+
+[[files]]
 file = "mods/soundmimic-1.0.3-26.4.1-fabric.jar"
 hash = "607dc8f1ec06dd3d14ddee12518f65e0e4a71bd6089b7affc95d1fe71313d2aa"
 

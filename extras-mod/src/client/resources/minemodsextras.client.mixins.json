@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "io.github.alejosorio2003.minemodsextras.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ClientConfigMixin",
+		"SoundReplacerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

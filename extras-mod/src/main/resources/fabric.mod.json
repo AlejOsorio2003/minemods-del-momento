@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"id": "minemodsextras",
+	"version": "${version}",
+	"name": "MineMods Extras",
+	"description": "Ajustes del pack MineMods del momento: inmortalidad mientras grabas (Sound Mimic) o pintas (Void Draw), grabar lluvia, explosiones y discos, y umbral de parecido configurable.",
+	"authors": ["AlejOsorio2003"],
+	"contact": { "sources": "https://github.com/AlejOsorio2003/minemods-del-momento" },
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["io.github.alejosorio2003.minemodsextras.MineModsExtras"],
+		"client": ["io.github.alejosorio2003.minemodsextras.client.MineModsExtrasClient"]
+	},
+	"mixins": [
+		{ "config": "minemodsextras.client.mixins.json", "environment": "client" }
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*",
+		"soundmimic": "*"
+	},
+	"suggests": {
+		"paintedvoid": "*"
+	}
+}
